@@ -3,21 +3,21 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { LayoutPainel, ShoppingCart, MessageSquare, UtensilsCrossed, ChartBar as BarChart3, Users, Tag, Configurações, CreditCard, Menu, X, ChefHat } from 'lucide-react';
+import { LayoutDashboard, ShoppingCart, MessageSquare, UtensilsCrossed, BarChart3, Users, Tag, Settings, CreditCard, Menu, X, ChefHat } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 
 const navigationItems = [
-  { name: 'Painel', href: '/', icon: LayoutPainel },
-  { name: 'Pedidos', href: '/Pedidos', icon: ShoppingCart },
-  { name: 'Conversas', href: '/Conversas', icon: MessageSquare },
-  { name: 'Menu', href: '/menu', icon: UtensilsCrossed },
-  { name: 'Analytics', href: '/analytics', icon: BarChart3 },
-  { name: 'Team', href: '/team', icon: Users },
-  { name: 'Coupons', href: '/coupons', icon: Tag },
-  { name: 'Configurações', href: '/Configurações', icon: Configurações },
-  { name: 'Subscription', href: '/subscription', icon: CreditCard },
+  { name: 'Painel', href: '/', icon: LayoutDashboard },
+  { name: 'Pedidos', href: '/pedidos', icon: ShoppingCart },
+  { name: 'Conversas', href: '/conversas', icon: MessageSquare },
+  { name: 'Cardápio', href: '/menu', icon: UtensilsCrossed },
+  { name: 'Relatórios', href: '/analytics', icon: BarChart3 },
+  { name: 'Equipe', href: '/team', icon: Users },
+  { name: 'Cupons', href: '/coupons', icon: Tag },
+  { name: 'Configurações', href: '/configuracoes', icon: Settings },
+  { name: 'Assinatura', href: '/subscription', icon: CreditCard },
 ];
 
 export function SidebarNav() {
@@ -26,7 +26,7 @@ export function SidebarNav() {
 
   return (
     <>
-      {/* Mobile menu button */}
+      {/* Botão menu mobile */}
       <Button
         variant="ghost"
         size="icon"
@@ -36,7 +36,7 @@ export function SidebarNav() {
         {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
       </Button>
 
-      {/* Mobile overlay */}
+      {/* Overlay mobile */}
       {mobileOpen && (
         <motion.div
           initial={{ opacity: 0 }}
@@ -68,11 +68,11 @@ export function SidebarNav() {
             </div>
             <div className="flex flex-col">
               <span className="font-semibold text-foreground text-lg">WhatsApp</span>
-              <span className="text-xs text-muted-foreground -mt-0.5">Restaurant Bot</span>
+              <span className="text-xs text-muted-foreground -mt-0.5">Bot para Restaurante</span>
             </div>
           </div>
 
-          {/* Navigation */}
+          {/* Navegação */}
           <nav className="flex-1 space-y-1 overflow-y-auto p-4">
             {navigationItems.map((item) => {
               const isActive = pathname === item.href;
@@ -102,7 +102,7 @@ export function SidebarNav() {
             })}
           </nav>
 
-          {/* User info */}
+          {/* Informações do usuário */}
           <div className="border-t border-border p-4">
             <div className="flex items-center gap-3 rounded-lg bg-accent/50 p-3">
               <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center text-primary-foreground font-semibold">
