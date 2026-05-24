@@ -46,10 +46,10 @@ export default function ConversasPage() {
     const hours = Math.floor(minutes / 60);
     const days = Math.floor(hours / 24);
 
-    if (days > 0) return `${days}d ago`;
-    if (hours > 0) return `${hours}h ago`;
-    if (minutes > 0) return `${minutes}m ago`;
-    return 'Just now';
+    if (days > 0) return `há ${days}d`;
+    if (hours > 0) return `há ${hours}h`;
+    if (minutes > 0) return `há ${minutes}min`;
+    return 'Agora mesmo';
   };
 
   return (
@@ -59,21 +59,21 @@ export default function ConversasPage() {
       animate="show"
       className="space-y-6"
     >
-      {/* Header */}
+      {/* Cabeçalho */}
       <motion.div variants={item}>
         <h1 className="text-3xl font-bold text-foreground">Conversas</h1>
-        <p className="text-muted-foreground mt-1">Manage customer Conversas from WhatsApp</p>
+        <p className="text-muted-foreground mt-1">Gerencie as conversas dos clientes pelo WhatsApp</p>
       </motion.div>
 
-      {/* Main Grid */}
+      {/* Grade principal */}
       <motion.div variants={item} className="grid gap-6 lg:grid-cols-3 h-[calc(100vh-220px)]">
-        {/* Conversas List */}
+        {/* Lista de conversas */}
         <Card className="lg:col-span-1 flex flex-col">
           <CardHeader className="pb-3">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search Conversas..."
+                placeholder="Buscar conversas..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
@@ -134,11 +134,11 @@ export default function ConversasPage() {
           </CardContent>
         </Card>
 
-        {/* Conversation Details */}
+        {/* Detalhes da conversa */}
         <Card className="lg:col-span-2 flex flex-col">
           {selectedConversation ? (
             <>
-              {/* Conversation Header */}
+              {/* Cabeçalho da conversa */}
               <CardHeader className="border-b border-border">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -159,7 +159,7 @@ export default function ConversasPage() {
                 </div>
               </CardHeader>
 
-              {/* Messages */}
+              {/* Mensagens */}
               <CardContent className="flex-1 overflow-hidden p-0">
                 <ScrollArea className="h-full">
                   <div className="space-y-4 p-6">
@@ -206,10 +206,10 @@ export default function ConversasPage() {
                 </ScrollArea>
               </CardContent>
 
-              {/* Message Input */}
+              {/* Campo de mensagem */}
               <div className="p-4 border-t border-border">
                 <div className="flex gap-2">
-                  <Input placeholder="Type your message..." className="flex-1" />
+                  <Input placeholder="Digite sua mensagem..." className="flex-1" />
                   <Button>
                     <Send className="h-4 w-4" />
                   </Button>
@@ -220,7 +220,7 @@ export default function ConversasPage() {
             <div className="flex-1 flex items-center justify-center">
               <div className="text-center">
                 <MessageSquare className="h-16 w-16 text-muted-foreground/50 mx-auto mb-4" />
-                <p className="text-muted-foreground">Select a conversation to view messages</p>
+                <p className="text-muted-foreground">Selecione uma conversa para ver as mensagens</p>
               </div>
             </div>
           )}

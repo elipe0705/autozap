@@ -23,11 +23,11 @@ import {
 } from '@/components/ui/select';
 
 const statusConfig = {
-  pending: { label: 'Pending', color: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30', icon: Clock },
-  preparing: { label: 'Preparing', color: 'bg-blue-500/20 text-blue-400 border-blue-500/30', icon: ChefHat },
-  ready: { label: 'Ready', color: 'bg-purple-500/20 text-purple-400 border-purple-500/30', icon: CheckCircle },
-  delivered: { label: 'Delivered', color: 'bg-green-500/20 text-green-400 border-green-500/30', icon: CheckCircle },
-  cancelled: { label: 'Cancelled', color: 'bg-red-500/20 text-red-400 border-red-500/30', icon: XCircle },
+  pending: { label: 'Pendente', color: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30', icon: Clock },
+  preparing: { label: 'Preparando', color: 'bg-blue-500/20 text-blue-400 border-blue-500/30', icon: ChefHat },
+  ready: { label: 'Pronto', color: 'bg-purple-500/20 text-purple-400 border-purple-500/30', icon: CheckCircle },
+  delivered: { label: 'Entregue', color: 'bg-green-500/20 text-green-400 border-green-500/30', icon: CheckCircle },
+  cancelled: { label: 'Cancelado', color: 'bg-red-500/20 text-red-400 border-red-500/30', icon: XCircle },
 };
 
 const container = {
@@ -57,7 +57,7 @@ export default function PedidosPage() {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    return date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   };
 
   return (
@@ -67,21 +67,21 @@ export default function PedidosPage() {
       animate="show"
       className="space-y-6"
     >
-      {/* Header */}
+      {/* Cabeçalho */}
       <motion.div variants={item} className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Pedidos</h1>
-          <p className="text-muted-foreground mt-1">Manage and track all customer Pedidos</p>
+          <p className="text-muted-foreground mt-1">Gerencie e acompanhe todos os pedidos dos clientes</p>
         </div>
-        <Button>Export Pedidos</Button>
+        <Button>Exportar Pedidos</Button>
       </motion.div>
 
-      {/* Filters */}
+      {/* Filtros */}
       <motion.div variants={item} className="flex flex-col gap-4 sm:flex-row">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search by customer name or order ID..."
+            placeholder="Buscar por nome do cliente ou ID do pedido..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10"
@@ -90,26 +90,26 @@ export default function PedidosPage() {
         <Select value={statusFilter} onValueChange={setStatusFilter}>
           <SelectTrigger className="w-full sm:w-48">
             <Filter className="h-4 w-4 mr-2" />
-            <SelectValue placeholder="Filter by status" />
+            <SelectValue placeholder="Filtrar por status" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Statuses</SelectItem>
-            <SelectItem value="pending">Pending</SelectItem>
-            <SelectItem value="preparing">Preparing</SelectItem>
-            <SelectItem value="ready">Ready</SelectItem>
-            <SelectItem value="delivered">Delivered</SelectItem>
-            <SelectItem value="cancelled">Cancelled</SelectItem>
+            <SelectItem value="all">Todos os Status</SelectItem>
+            <SelectItem value="pending">Pendente</SelectItem>
+            <SelectItem value="preparing">Preparando</SelectItem>
+            <SelectItem value="ready">Pronto</SelectItem>
+            <SelectItem value="delivered">Entregue</SelectItem>
+            <SelectItem value="cancelled">Cancelado</SelectItem>
           </SelectContent>
         </Select>
       </motion.div>
 
-      {/* Pedidos Table */}
+      {/* Tabela de pedidos */}
       <motion.div variants={item}>
         <Card>
           <CardHeader>
-            <CardTitle>All Pedidos ({filteredPedidos.length})</CardTitle>
+            <CardTitle>Todos os Pedidos ({filteredPedidos.length})</CardTitle>
             <CardDescription>
-              {filteredPedidos.length} pedido{filteredPedidos.length !== 1 ? 's' : ''} found
+              {filteredPedidos.length} pedido{filteredPedidos.length !== 1 ? 's' : ''} encontrado{filteredPedidos.length !== 1 ? 's' : ''}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -117,13 +117,13 @@ export default function PedidosPage() {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-border">
-                    <th className="text-left py-4 px-4 font-medium text-muted-foreground">Order ID</th>
-                    <th className="text-left py-4 px-4 font-medium text-muted-foreground">Customer</th>
-                    <th className="text-left py-4 px-4 font-medium text-muted-foreground hidden md:table-cell">Items</th>
+                    <th className="text-left py-4 px-4 font-medium text-muted-foreground">ID do Pedido</th>
+                    <th className="text-left py-4 px-4 font-medium text-muted-foreground">Cliente</th>
+                    <th className="text-left py-4 px-4 font-medium text-muted-foreground hidden md:table-cell">Itens</th>
                     <th className="text-left py-4 px-4 font-medium text-muted-foreground">Total</th>
                     <th className="text-left py-4 px-4 font-medium text-muted-foreground">Status</th>
-                    <th className="text-left py-4 px-4 font-medium text-muted-foreground hidden sm:table-cell">Time</th>
-                    <th className="text-right py-4 px-4 font-medium text-muted-foreground">Actions</th>
+                    <th className="text-left py-4 px-4 font-medium text-muted-foreground hidden sm:table-cell">Horário</th>
+                    <th className="text-right py-4 px-4 font-medium text-muted-foreground">Ações</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -137,47 +137,47 @@ export default function PedidosPage() {
                         className="border-b border-border hover:bg-muted/50 transition-colors"
                       >
                         <td className="py-4 px-4">
-                          <span className="font-medium text-primary">{order.id}</span>
+                          <span className="font-medium text-primary">{pedido.id}</span>
                         </td>
                         <td className="py-4 px-4">
                           <div className="flex items-center gap-3">
                             <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center text-primary-foreground font-semibold text-sm">
-                              {order.customerName.charAt(0)}
+                              {pedido.customerName.charAt(0)}
                             </div>
                             <div>
-                              <p className="font-medium">{order.customerName}</p>
-                              <p className="text-sm text-muted-foreground">{order.customerPhone}</p>
+                              <p className="font-medium">{pedido.customerName}</p>
+                              <p className="text-sm text-muted-foreground">{pedido.customerPhone}</p>
                             </div>
                           </div>
                         </td>
                         <td className="py-4 px-4 hidden md:table-cell">
                           <div className="flex flex-wrap gap-1">
-                            {order.items.slice(0, 2).map((item, idx) => (
+                            {pedido.items.slice(0, 2).map((item, idx) => (
                               <Badge key={idx} variant="secondary" className="text-xs">
                                 {item.quantity}x {item.name}
                               </Badge>
                             ))}
-                            {order.items.length > 2 && (
+                            {pedido.items.length > 2 && (
                               <Badge variant="secondary" className="text-xs">
-                                +{order.items.length - 2} more
+                                +{pedido.items.length - 2} mais
                               </Badge>
                             )}
                           </div>
                         </td>
                         <td className="py-4 px-4">
-                          <span className="font-semibold">${order.total.toFixed(2)}</span>
+                          <span className="font-semibold">R${pedido.total.toFixed(2)}</span>
                         </td>
                         <td className="py-4 px-4">
                           <Badge
                             variant="outline"
-                            className={statusConfig[order.status].color}
+                            className={statusConfig[pedido.status].color}
                           >
-                            {statusConfig[order.status].label}
+                            {statusConfig[pedido.status].label}
                           </Badge>
                         </td>
                         <td className="py-4 px-4 hidden sm:table-cell">
                           <span className="text-sm text-muted-foreground">
-                            {formatDate(order.createdAt)}
+                            {formatDate(pedido.createdAt)}
                           </span>
                         </td>
                         <td className="py-4 px-4 text-right">
@@ -190,11 +190,11 @@ export default function PedidosPage() {
                             <DropdownMenuContent align="end">
                               <DropdownMenuItem>
                                 <Eye className="h-4 w-4 mr-2" />
-                                View Details
+                                Ver Detalhes
                               </DropdownMenuItem>
-                              <DropdownMenuItem>Update Status</DropdownMenuItem>
+                              <DropdownMenuItem>Atualizar Status</DropdownMenuItem>
                               <DropdownMenuItem className="text-red-500">
-                                Cancel Order
+                                Cancelar Pedido
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>

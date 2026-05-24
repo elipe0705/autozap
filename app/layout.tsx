@@ -7,8 +7,8 @@ import { Toaster } from '@/components/ui/sonner';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'WhatsApp Restaurant Bot - Painel',
-  description: 'Automate your restaurant Pedidos through WhatsApp',
+  title: 'WhatsApp Bot para Restaurante - Painel',
+  description: 'Automatize os pedidos do seu restaurante pelo WhatsApp',
 };
 
 export default function RootLayout({
@@ -17,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="pt-BR" className="dark">
       <body className={`${inter.className} bg-background text-foreground antialiased`}>
         <div className="flex min-h-screen">
           <SidebarNav />

@@ -22,7 +22,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
-const categories = ['All', 'Pizza', 'Burgers', 'Salads', 'Pasta', 'Japanese', 'Thai', 'Mexican', 'Main Course'];
+const categories = ['Todos', 'Pizza', 'Hambúrgueres', 'Saladas', 'Massas', 'Japonês', 'Tailandês', 'Mexicano', 'Prato Principal'];
 
 const container = {
   hidden: { opacity: 0 },
@@ -39,12 +39,12 @@ const item = {
 
 export default function MenuPage() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('All');
+  const [categoryFilter, setCategoryFilter] = useState('Todos');
 
   const filteredItems = menuItems.filter((item) => {
     const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.description.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory = categoryFilter === 'All' || item.category === categoryFilter;
+    const matchesCategory = categoryFilter === 'Todos' || item.category === categoryFilter;
     return matchesSearch && matchesCategory;
   });
 
@@ -55,24 +55,24 @@ export default function MenuPage() {
       animate="show"
       className="space-y-6"
     >
-      {/* Header */}
+      {/* Cabeçalho */}
       <motion.div variants={item} className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Menu Management</h1>
-          <p className="text-muted-foreground mt-1">Manage your restaurant's menu items</p>
+          <h1 className="text-3xl font-bold text-foreground">Gerenciar Cardápio</h1>
+          <p className="text-muted-foreground mt-1">Gerencie os itens do cardápio do seu restaurante</p>
         </div>
         <Button>
           <Plus className="h-4 w-4 mr-2" />
-          Add Item
+          Adicionar Item
         </Button>
       </motion.div>
 
-      {/* Filters */}
+      {/* Filtros */}
       <motion.div variants={item} className="flex flex-col gap-4 sm:flex-row">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search menu items..."
+            placeholder="Buscar itens do cardápio..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10"
@@ -80,7 +80,7 @@ export default function MenuPage() {
         </div>
         <Select value={categoryFilter} onValueChange={setCategoryFilter}>
           <SelectTrigger className="w-full sm:w-48">
-            <SelectValue placeholder="All Categories" />
+            <SelectValue placeholder="Todas as Categorias" />
           </SelectTrigger>
           <SelectContent>
             {categories.map((cat) => (
@@ -92,7 +92,7 @@ export default function MenuPage() {
         </Select>
       </motion.div>
 
-      {/* Menu Grid */}
+      {/* Grade do cardápio */}
       <motion.div variants={item} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {filteredItems.map((menuItem) => (
           <motion.div
@@ -110,7 +110,7 @@ export default function MenuPage() {
                 />
                 {!menuItem.available && (
                   <div className="absolute inset-0 bg-background/80 flex items-center justify-center">
-                    <Badge variant="destructive">Unavailable</Badge>
+                    <Badge variant="destructive">Indisponível</Badge>
                   </div>
                 )}
                 {menuItem.popular && (
@@ -134,11 +134,11 @@ export default function MenuPage() {
                   <DropdownMenuContent>
                     <DropdownMenuItem>
                       <Edit className="h-4 w-4 mr-2" />
-                      Edit Item
+                      Editar Item
                     </DropdownMenuItem>
                     <DropdownMenuItem className="text-red-500">
                       <Trash2 className="h-4 w-4 mr-2" />
-                      Delete Item
+                      Excluir Item
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -149,18 +149,18 @@ export default function MenuPage() {
                     <h3 className="font-semibold text-foreground">{menuItem.name}</h3>
                     <p className="text-xs text-muted-foreground">{menuItem.category}</p>
                   </div>
-                  <span className="font-bold text-primary text-lg">${menuItem.price.toFixed(2)}</span>
+                  <span className="font-bold text-primary text-lg">R${menuItem.price.toFixed(2)}</span>
                 </div>
                 <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
                   {menuItem.description}
                 </p>
                 <div className="flex items-center justify-between">
                   <Badge variant={menuItem.available ? 'default' : 'secondary'}>
-                    {menuItem.available ? 'Available' : 'Unavailable'}
+                    {menuItem.available ? 'Disponível' : 'Indisponível'}
                   </Badge>
                   <Button variant="outline" size="sm">
                     <Edit className="h-3 w-3 mr-1" />
-                    Edit
+                    Editar
                   </Button>
                 </div>
               </CardContent>
@@ -169,17 +169,17 @@ export default function MenuPage() {
         ))}
       </motion.div>
 
-      {/* Stats */}
+      {/* Estatísticas */}
       <motion.div variants={item} className="grid gap-4 sm:grid-cols-4">
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Total Items</p>
+            <p className="text-sm text-muted-foreground">Total de Itens</p>
             <p className="text-2xl font-bold">{menuItems.length}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Available</p>
+            <p className="text-sm text-muted-foreground">Disponíveis</p>
             <p className="text-2xl font-bold text-green-500">
               {menuItems.filter((i) => i.available).length}
             </p>
@@ -187,7 +187,7 @@ export default function MenuPage() {
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Unavailable</p>
+            <p className="text-sm text-muted-foreground">Indisponíveis</p>
             <p className="text-2xl font-bold text-red-500">
               {menuItems.filter((i) => !i.available).length}
             </p>
@@ -195,7 +195,7 @@ export default function MenuPage() {
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Popular Items</p>
+            <p className="text-sm text-muted-foreground">Itens Populares</p>
             <p className="text-2xl font-bold text-yellow-500">
               {menuItems.filter((i) => i.popular).length}
             </p>

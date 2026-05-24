@@ -40,60 +40,59 @@ const item = {
   show: { opacity: 1, y: 0 },
 };
 
-// Additional mock data for analytics
 const monthlyData = [
   { month: 'Jan', revenue: 42500, pedidos: 850, customers: 420 },
-  { month: 'Feb', revenue: 38200, pedidos: 760, customers: 380 },
+  { month: 'Fev', revenue: 38200, pedidos: 760, customers: 380 },
   { month: 'Mar', revenue: 48900, pedidos: 980, customers: 490 },
-  { month: 'Apr', revenue: 52300, pedidos: 1050, customers: 525 },
-  { month: 'May', revenue: 58700, pedidos: 1170, customers: 585 },
+  { month: 'Abr', revenue: 52300, pedidos: 1050, customers: 525 },
+  { month: 'Mai', revenue: 58700, pedidos: 1170, customers: 585 },
 ];
 
 const categoryPerformance = [
   { category: 'Pizza', pedidos: 420, revenue: 6300 },
-  { category: 'Burgers', pedidos: 380, revenue: 4940 },
-  { category: 'Pasta', pedidos: 290, revenue: 4785 },
-  { category: 'Japanese', pedidos: 210, revenue: 5250 },
-  { category: 'Salads', pedidos: 180, revenue: 1618 },
+  { category: 'Hambúrgueres', pedidos: 380, revenue: 4940 },
+  { category: 'Massas', pedidos: 290, revenue: 4785 },
+  { category: 'Japonês', pedidos: 210, revenue: 5250 },
+  { category: 'Saladas', pedidos: 180, revenue: 1618 },
 ];
 
 const responseTimeData = [
-  { day: 'Mon', avgTime: 45 },
-  { day: 'Tue', avgTime: 52 },
-  { day: 'Wed', avgTime: 38 },
-  { day: 'Thu', avgTime: 41 },
-  { day: 'Fri', avgTime: 48 },
-  { day: 'Sat', avgTime: 62 },
-  { day: 'Sun', avgTime: 55 },
+  { day: 'Seg', avgTime: 45 },
+  { day: 'Ter', avgTime: 52 },
+  { day: 'Qua', avgTime: 38 },
+  { day: 'Qui', avgTime: 41 },
+  { day: 'Sex', avgTime: 48 },
+  { day: 'Sáb', avgTime: 62 },
+  { day: 'Dom', avgTime: 55 },
 ];
 
 export default function AnalyticsPage() {
   const metrics = [
     {
-      label: 'Total Revenue',
-      value: '$240,600',
-      change: '+12.5%',
+      label: 'Receita Total',
+      value: 'R$240.600',
+      change: '+12,5%',
       trend: 'up',
       icon: DollarSign,
     },
     {
-      label: 'Total Pedidos',
-      value: '4,810',
-      change: '+8.2%',
+      label: 'Total de Pedidos',
+      value: '4.810',
+      change: '+8,2%',
       trend: 'up',
       icon: ShoppingCart,
     },
     {
-      label: 'Messages Sent',
-      value: '12,450',
-      change: '+15.3%',
+      label: 'Mensagens Enviadas',
+      value: '12.450',
+      change: '+15,3%',
       trend: 'up',
       icon: MessageSquare,
     },
     {
-      label: 'Active Customers',
-      value: '2,400',
-      change: '-3.1%',
+      label: 'Clientes Ativos',
+      value: '2.400',
+      change: '-3,1%',
       trend: 'down',
       icon: Users,
     },
@@ -106,15 +105,15 @@ export default function AnalyticsPage() {
       animate="show"
       className="space-y-8"
     >
-      {/* Header */}
+      {/* Cabeçalho */}
       <motion.div variants={item}>
-        <h1 className="text-3xl font-bold text-foreground">Analytics</h1>
+        <h1 className="text-3xl font-bold text-foreground">Relatórios</h1>
         <p className="text-muted-foreground mt-1">
-          Insights and performance metrics for your restaurant
+          Insights e métricas de desempenho do seu restaurante
         </p>
       </motion.div>
 
-      {/* Metrics Grid */}
+      {/* Grade de métricas */}
       <motion.div variants={item} className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {metrics.map((metric) => {
           const Icon = metric.icon;
@@ -138,7 +137,7 @@ export default function AnalyticsPage() {
                     metric.trend === 'up' ? 'text-green-500' : 'text-red-500'
                   }`}
                 >
-                  {metric.change} from last month
+                  {metric.change} em relação ao mês anterior
                 </p>
               </CardContent>
             </Card>
@@ -146,14 +145,14 @@ export default function AnalyticsPage() {
         })}
       </motion.div>
 
-      {/* Charts */}
+      {/* Gráficos */}
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Monthly Revenue Trend */}
+        {/* Tendência de receita mensal */}
         <motion.div variants={item}>
           <Card>
             <CardHeader>
-              <CardTitle>Revenue Trend</CardTitle>
-              <CardDescription>Monthly revenue over the past 5 months</CardDescription>
+              <CardTitle>Tendência de Receita</CardTitle>
+              <CardDescription>Receita mensal dos últimos 5 meses</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[300px]">
@@ -174,7 +173,7 @@ export default function AnalyticsPage() {
                         border: '1px solid #262626',
                         borderRadius: '8px',
                       }}
-                      formatter={(value: number) => [`$${value.toLocaleString()}`, 'Revenue']}
+                      formatter={(value: number) => [`R$${value.toLocaleString('pt-BR')}`, 'Receita']}
                     />
                     <Area
                       type="monotone"
@@ -191,12 +190,12 @@ export default function AnalyticsPage() {
           </Card>
         </motion.div>
 
-        {/* Hourly Pedidos */}
+        {/* Pedidos por hora */}
         <motion.div variants={item}>
           <Card>
             <CardHeader>
-              <CardTitle>Hourly Order Distribution</CardTitle>
-              <CardDescription>Peak hours for Pedidos today</CardDescription>
+              <CardTitle>Distribuição de Pedidos por Hora</CardTitle>
+              <CardDescription>Horários de pico de pedidos hoje</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[300px]">
@@ -220,12 +219,12 @@ export default function AnalyticsPage() {
           </Card>
         </motion.div>
 
-        {/* Category Performance */}
+        {/* Desempenho por categoria */}
         <motion.div variants={item}>
           <Card>
             <CardHeader>
-              <CardTitle>Category Performance</CardTitle>
-              <CardDescription>Pedidos and revenue by category</CardDescription>
+              <CardTitle>Desempenho por Categoria</CardTitle>
+              <CardDescription>Pedidos e receita por categoria</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[300px]">
@@ -247,7 +246,7 @@ export default function AnalyticsPage() {
                         borderRadius: '8px',
                       }}
                     />
-                    <Bar dataKey="revenue" fill="#22c55e" radius={[0, 4, 4, 0]} name="Revenue ($)" />
+                    <Bar dataKey="revenue" fill="#22c55e" radius={[0, 4, 4, 0]} name="Receita (R$)" />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -255,12 +254,12 @@ export default function AnalyticsPage() {
           </Card>
         </motion.div>
 
-        {/* Response Time */}
+        {/* Tempo de resposta */}
         <motion.div variants={item}>
           <Card>
             <CardHeader>
-              <CardTitle>Response Time</CardTitle>
-              <CardDescription>Average response time in seconds</CardDescription>
+              <CardTitle>Tempo de Resposta</CardTitle>
+              <CardDescription>Tempo médio de resposta em segundos</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[300px]">
@@ -275,7 +274,7 @@ export default function AnalyticsPage() {
                         border: '1px solid #262626',
                         borderRadius: '8px',
                       }}
-                      formatter={(value: number) => [`${value}s`, 'Avg Time']}
+                      formatter={(value: number) => [`${value}s`, 'Tempo Médio']}
                     />
                     <Line
                       type="monotone"
@@ -291,12 +290,12 @@ export default function AnalyticsPage() {
           </Card>
         </motion.div>
 
-        {/* Top Selling Items */}
+        {/* Itens mais vendidos */}
         <motion.div variants={item}>
           <Card>
             <CardHeader>
-              <CardTitle>Top Selling Items</CardTitle>
-              <CardDescription>Best performing menu items</CardDescription>
+              <CardTitle>Itens Mais Vendidos</CardTitle>
+              <CardDescription>Melhores itens do cardápio</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
@@ -311,12 +310,12 @@ export default function AnalyticsPage() {
                     <div className="flex-1">
                       <p className="font-medium">{menuItem.name}</p>
                       <p className="text-sm text-muted-foreground">
-                        {menuItem.sales} Pedidos
+                        {menuItem.sales} pedidos
                       </p>
                     </div>
                     <div className="text-right">
                       <p className="font-semibold text-green-500">
-                        ${menuItem.revenue.toLocaleString()}
+                        R${menuItem.revenue.toLocaleString('pt-BR')}
                       </p>
                     </div>
                   </div>
@@ -326,12 +325,12 @@ export default function AnalyticsPage() {
           </Card>
         </motion.div>
 
-        {/* Order Status Distribution */}
+        {/* Distribuição de status dos pedidos */}
         <motion.div variants={item}>
           <Card>
             <CardHeader>
-              <CardTitle>Order Status Distribution</CardTitle>
-              <CardDescription>Breakdown of order statuses</CardDescription>
+              <CardTitle>Distribuição de Status dos Pedidos</CardTitle>
+              <CardDescription>Detalhamento dos status de pedidos</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[300px] flex items-center justify-center">

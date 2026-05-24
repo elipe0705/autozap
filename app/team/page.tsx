@@ -78,9 +78,9 @@ export default function TeamPage() {
     const hours = Math.floor(diff / 3600000);
     const days = Math.floor(hours / 24);
 
-    if (days > 0) return `${days}d ago`;
-    if (hours > 0) return `${hours}h ago`;
-    return 'Just now';
+    if (days > 0) return `há ${days}d`;
+    if (hours > 0) return `há ${hours}h`;
+    return 'Agora mesmo';
   };
 
   return (
@@ -90,51 +90,51 @@ export default function TeamPage() {
       animate="show"
       className="space-y-6"
     >
-      {/* Header */}
+      {/* Cabeçalho */}
       <motion.div variants={item} className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Team Management</h1>
-          <p className="text-muted-foreground mt-1">Manage your team members and permissions</p>
+          <h1 className="text-3xl font-bold text-foreground">Gerenciar Equipe</h1>
+          <p className="text-muted-foreground mt-1">Gerencie os membros da equipe e permissões</p>
         </div>
         <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
           <DialogTrigger asChild>
             <Button>
               <Plus className="h-4 w-4 mr-2" />
-              Invite Member
+              Convidar Membro
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Invite Team Member</DialogTitle>
+              <DialogTitle>Convidar Membro da Equipe</DialogTitle>
               <DialogDescription>
-                Send an invitation to add a new team member
+                Envie um convite para adicionar um novo membro à equipe
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 pt-4">
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" placeholder="member@example.com" />
+                <Label htmlFor="email">E-mail</Label>
+                <Input id="email" type="email" placeholder="membro@exemplo.com" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="role">Role</Label>
+                <Label htmlFor="role">Função</Label>
                 <Select defaultValue="staff">
                   <SelectTrigger>
-                    <SelectValue placeholder="Select a role" />
+                    <SelectValue placeholder="Selecionar função" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="admin">Admin</SelectItem>
-                    <SelectItem value="manager">Manager</SelectItem>
-                    <SelectItem value="staff">Staff</SelectItem>
+                    <SelectItem value="admin">Administrador</SelectItem>
+                    <SelectItem value="manager">Gerente</SelectItem>
+                    <SelectItem value="staff">Funcionário</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div className="flex justify-end gap-2 pt-4">
                 <Button variant="outline" onClick={() => setInviteOpen(false)}>
-                  Cancel
+                  Cancelar
                 </Button>
                 <Button onClick={() => setInviteOpen(false)}>
                   <Mail className="h-4 w-4 mr-2" />
-                  Send Invite
+                  Enviar Convite
                 </Button>
               </div>
             </div>
@@ -142,17 +142,17 @@ export default function TeamPage() {
         </Dialog>
       </motion.div>
 
-      {/* Stats */}
+      {/* Estatísticas */}
       <motion.div variants={item} className="grid gap-4 sm:grid-cols-4">
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Total Members</p>
+            <p className="text-sm text-muted-foreground">Total de Membros</p>
             <p className="text-2xl font-bold">{teamMembers.length}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Active</p>
+            <p className="text-sm text-muted-foreground">Ativos</p>
             <p className="text-2xl font-bold text-green-500">
               {teamMembers.filter((m) => m.status === 'active').length}
             </p>
@@ -160,7 +160,7 @@ export default function TeamPage() {
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Admins</p>
+            <p className="text-sm text-muted-foreground">Administradores</p>
             <p className="text-2xl font-bold text-red-500">
               {teamMembers.filter((m) => m.role === 'admin').length}
             </p>
@@ -168,7 +168,7 @@ export default function TeamPage() {
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Managers</p>
+            <p className="text-sm text-muted-foreground">Gerentes</p>
             <p className="text-2xl font-bold text-blue-500">
               {teamMembers.filter((m) => m.role === 'manager').length}
             </p>
@@ -176,12 +176,12 @@ export default function TeamPage() {
         </Card>
       </motion.div>
 
-      {/* Filters */}
+      {/* Filtros */}
       <motion.div variants={item} className="flex flex-col gap-4 sm:flex-row">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search by name or email..."
+            placeholder="Buscar por nome ou e-mail..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10"
@@ -189,18 +189,18 @@ export default function TeamPage() {
         </div>
         <Select value={roleFilter} onValueChange={setRoleFilter}>
           <SelectTrigger className="w-full sm:w-48">
-            <SelectValue placeholder="All Roles" />
+            <SelectValue placeholder="Todas as Funções" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Roles</SelectItem>
-            <SelectItem value="admin">Admin</SelectItem>
-            <SelectItem value="manager">Manager</SelectItem>
-            <SelectItem value="staff">Staff</SelectItem>
+            <SelectItem value="all">Todas as Funções</SelectItem>
+            <SelectItem value="admin">Administrador</SelectItem>
+            <SelectItem value="manager">Gerente</SelectItem>
+            <SelectItem value="staff">Funcionário</SelectItem>
           </SelectContent>
         </Select>
       </motion.div>
 
-      {/* Team Members Grid */}
+      {/* Grade de membros */}
       <motion.div variants={item} className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence>
           {filteredMembers.map((member, index) => {
@@ -237,12 +237,12 @@ export default function TeamPage() {
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem>
                             <Edit className="h-4 w-4 mr-2" />
-                            Edit Role
+                            Editar Função
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem className="text-red-500">
                             <Trash2 className="h-4 w-4 mr-2" />
-                            Remove Member
+                            Remover Membro
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -251,7 +251,7 @@ export default function TeamPage() {
                     <div className="flex items-center justify-between">
                       <Badge variant="outline" className={roleColors[member.role]}>
                         <RoleIcon className="h-3 w-3 mr-1" />
-                        {member.role.charAt(0).toUpperCase() + member.role.slice(1)}
+                        {member.role === 'admin' ? 'Administrador' : member.role === 'manager' ? 'Gerente' : 'Funcionário'}
                       </Badge>
                       <div className="flex items-center gap-2">
                         <div
@@ -261,8 +261,8 @@ export default function TeamPage() {
                         />
                         <span className="text-xs text-muted-foreground">
                           {member.status === 'active'
-                            ? `Active ${formatLastActive(member.lastActive)}`
-                            : 'Inactive'}
+                            ? `Ativo ${formatLastActive(member.lastActive)}`
+                            : 'Inativo'}
                         </span>
                       </div>
                     </div>

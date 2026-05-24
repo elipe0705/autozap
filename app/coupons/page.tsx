@@ -66,7 +66,7 @@ export default function CouponsPage() {
   });
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString('pt-BR', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -75,7 +75,7 @@ export default function CouponsPage() {
 
   const copyCode = (code: string) => {
     navigator.clipboard.writeText(code);
-    toast.success('Coupon code copied to clipboard');
+    toast.success('Código do cupom copiado!');
   };
 
   const getUsagePercentage = (coupon: Coupon) => {
@@ -89,63 +89,63 @@ export default function CouponsPage() {
       animate="show"
       className="space-y-6"
     >
-      {/* Header */}
+      {/* Cabeçalho */}
       <motion.div variants={item} className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Coupons</h1>
-          <p className="text-muted-foreground mt-1">Manage discount coupons and promotions</p>
+          <h1 className="text-3xl font-bold text-foreground">Cupons</h1>
+          <p className="text-muted-foreground mt-1">Gerencie cupons de desconto e promoções</p>
         </div>
         <Dialog open={createOpen} onOpenChange={setCreateOpen}>
           <DialogTrigger asChild>
             <Button>
               <Plus className="h-4 w-4 mr-2" />
-              Create Coupon
+              Criar Cupom
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Create New Coupon</DialogTitle>
+              <DialogTitle>Criar Novo Cupom</DialogTitle>
               <DialogDescription>
-                Create a new discount coupon for your customers
+                Crie um novo cupom de desconto para seus clientes
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 pt-4">
               <div className="space-y-2">
-                <Label htmlFor="code">Coupon Code</Label>
-                <Input id="code" placeholder="SUMMER20" className="uppercase" />
+                <Label htmlFor="code">Código do Cupom</Label>
+                <Input id="code" placeholder="VERAO20" className="uppercase" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="discount">Discount</Label>
+                  <Label htmlFor="discount">Desconto</Label>
                   <Input id="discount" type="number" placeholder="20" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="type">Type</Label>
+                  <Label htmlFor="type">Tipo</Label>
                   <Select defaultValue="percentage">
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="percentage">Percentage (%)</SelectItem>
-                      <SelectItem value="fixed">Fixed ($)</SelectItem>
+                      <SelectItem value="percentage">Porcentagem (%)</SelectItem>
+                      <SelectItem value="fixed">Valor fixo (R$)</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="minOrder">Minimum Order Amount</Label>
+                <Label htmlFor="minOrder">Pedido Mínimo</Label>
                 <Input id="minOrder" type="number" placeholder="25" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="maxUses">Maximum Uses</Label>
+                <Label htmlFor="maxUses">Usos Máximos</Label>
                 <Input id="maxUses" type="number" placeholder="500" />
               </div>
               <DialogFooter className="pt-4">
                 <Button variant="outline" onClick={() => setCreateOpen(false)}>
-                  Cancel
+                  Cancelar
                 </Button>
                 <Button onClick={() => setCreateOpen(false)}>
-                  Create Coupon
+                  Criar Cupom
                 </Button>
               </DialogFooter>
             </div>
@@ -153,17 +153,17 @@ export default function CouponsPage() {
         </Dialog>
       </motion.div>
 
-      {/* Stats */}
+      {/* Estatísticas */}
       <motion.div variants={item} className="grid gap-4 sm:grid-cols-4">
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Total Coupons</p>
+            <p className="text-sm text-muted-foreground">Total de Cupons</p>
             <p className="text-2xl font-bold">{coupons.length}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Active</p>
+            <p className="text-sm text-muted-foreground">Ativos</p>
             <p className="text-2xl font-bold text-green-500">
               {coupons.filter((c) => c.status === 'active').length}
             </p>
@@ -171,15 +171,15 @@ export default function CouponsPage() {
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Total Uses</p>
+            <p className="text-sm text-muted-foreground">Total de Usos</p>
             <p className="text-2xl font-bold text-blue-500">
-              {coupons.reduce((acc, c) => acc + c.usedCount, 0).toLocaleString()}
+              {coupons.reduce((acc, c) => acc + c.usedCount, 0).toLocaleString('pt-BR')}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Avg. Discount</p>
+            <p className="text-sm text-muted-foreground">Desconto Médio</p>
             <p className="text-2xl font-bold text-yellow-500">
               {(
                 coupons.reduce((acc, c) => acc + c.discount, 0) / coupons.length
@@ -190,12 +190,12 @@ export default function CouponsPage() {
         </Card>
       </motion.div>
 
-      {/* Filters */}
+      {/* Filtros */}
       <motion.div variants={item} className="flex flex-col gap-4 sm:flex-row">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search coupon codes..."
+            placeholder="Buscar códigos de cupom..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10"
@@ -203,18 +203,18 @@ export default function CouponsPage() {
         </div>
         <Select value={statusFilter} onValueChange={setStatusFilter}>
           <SelectTrigger className="w-full sm:w-48">
-            <SelectValue placeholder="All Statuses" />
+            <SelectValue placeholder="Todos os Status" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Statuses</SelectItem>
-            <SelectItem value="active">Active</SelectItem>
-            <SelectItem value="expired">Expired</SelectItem>
-            <SelectItem value="disabled">Disabled</SelectItem>
+            <SelectItem value="all">Todos os Status</SelectItem>
+            <SelectItem value="active">Ativo</SelectItem>
+            <SelectItem value="expired">Expirado</SelectItem>
+            <SelectItem value="disabled">Desativado</SelectItem>
           </SelectContent>
         </Select>
       </motion.div>
 
-      {/* Coupons Grid */}
+      {/* Grade de cupons */}
       <motion.div variants={item} className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence>
           {filteredCoupons.map((coupon, index) => (
@@ -240,8 +240,8 @@ export default function CouponsPage() {
                         <CardTitle className="text-lg">{coupon.code}</CardTitle>
                         <CardDescription>
                           {coupon.discountType === 'percentage'
-                            ? `${coupon.discount}% off`
-                            : `$${coupon.discount} off`}
+                            ? `${coupon.discount}% de desconto`
+                            : `R$${coupon.discount} de desconto`}
                         </CardDescription>
                       </div>
                     </div>
@@ -254,16 +254,16 @@ export default function CouponsPage() {
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem onClick={() => copyCode(coupon.code)}>
                           <Copy className="h-4 w-4 mr-2" />
-                          Copy Code
+                          Copiar Código
                         </DropdownMenuItem>
                         <DropdownMenuItem>
                           <Edit className="h-4 w-4 mr-2" />
-                          Edit Coupon
+                          Editar Cupom
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem className="text-red-500">
                           <Trash2 className="h-4 w-4 mr-2" />
-                          Delete Coupon
+                          Excluir Cupom
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -272,16 +272,16 @@ export default function CouponsPage() {
                 <CardContent className="space-y-4">
                   <div className="flex items-center justify-between">
                     <Badge variant="outline" className={statusColors[coupon.status]}>
-                      {coupon.status.charAt(0).toUpperCase() + coupon.status.slice(1)}
+                      {coupon.status === 'active' ? 'Ativo' : coupon.status === 'expired' ? 'Expirado' : 'Desativado'}
                     </Badge>
                     <span className="text-sm text-muted-foreground">
-                      Min: ${coupon.minOrder}
+                      Mín: R${coupon.minOrder}
                     </span>
                   </div>
 
                   <div className="space-y-2">
                     <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">Usage</span>
+                      <span className="text-muted-foreground">Uso</span>
                       <span className="font-medium">
                         {coupon.usedCount} / {coupon.maxUses}
                       </span>
@@ -296,7 +296,7 @@ export default function CouponsPage() {
 
                   <div className="pt-2 border-t border-border">
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">Expires</span>
+                      <span className="text-muted-foreground">Expira em</span>
                       <span className="font-medium">{formatDate(coupon.expiresAt)}</span>
                     </div>
                   </div>

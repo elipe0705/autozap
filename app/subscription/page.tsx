@@ -36,10 +36,10 @@ export default function SubscriptionPage() {
   const currentPlan = subscriptionPlans.find((p) => p.current);
 
   const invoices = [
-    { id: 'INV-001', date: 'May 1, 2026', amount: 79, status: 'paid' },
-    { id: 'INV-002', date: 'Apr 1, 2026', amount: 79, status: 'paid' },
-    { id: 'INV-003', date: 'Mar 1, 2026', amount: 79, status: 'paid' },
-    { id: 'INV-004', date: 'Feb 1, 2026', amount: 29, status: 'paid' },
+    { id: 'FAT-001', date: '1 de Mai de 2026', amount: 79, status: 'pago' },
+    { id: 'FAT-002', date: '1 de Abr de 2026', amount: 79, status: 'pago' },
+    { id: 'FAT-003', date: '1 de Mar de 2026', amount: 79, status: 'pago' },
+    { id: 'FAT-004', date: '1 de Fev de 2026', amount: 29, status: 'pago' },
   ];
 
   return (
@@ -49,50 +49,50 @@ export default function SubscriptionPage() {
       animate="show"
       className="space-y-8"
     >
-      {/* Header */}
+      {/* Cabeçalho */}
       <motion.div variants={item}>
-        <h1 className="text-3xl font-bold text-foreground">Subscription</h1>
+        <h1 className="text-3xl font-bold text-foreground">Assinatura</h1>
         <p className="text-muted-foreground mt-1">
-          Manage your subscription and billing information
+          Gerencie sua assinatura e informações de cobrança
         </p>
       </motion.div>
 
-      {/* Current Plan */}
+      {/* Plano atual */}
       <motion.div variants={item}>
         <Card className="bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border-primary/20">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>Current Plan</CardTitle>
+                <CardTitle>Plano Atual</CardTitle>
                 <CardDescription>
-                  Your subscription details and billing cycle
+                  Detalhes da sua assinatura e ciclo de cobrança
                 </CardDescription>
               </div>
               <Badge className="bg-green-500/20 text-green-400 border-green-500/30">
-                Active
+                Ativo
               </Badge>
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <p className="text-sm text-muted-foreground">Plan</p>
+                <p className="text-sm text-muted-foreground">Plano</p>
                 <p className="text-2xl font-bold text-primary">
                   {currentPlan?.name}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Price</p>
+                <p className="text-sm text-muted-foreground">Preço</p>
                 <p className="text-2xl font-bold">
-                  ${currentPlan?.price}
+                  R${currentPlan?.price}
                   <span className="text-base font-normal text-muted-foreground">
-                    /month
+                    /mês
                   </span>
                 </p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Next Billing</p>
-                <p className="text-lg font-semibold">June 1, 2026</p>
+                <p className="text-sm text-muted-foreground">Próxima Cobrança</p>
+                <p className="text-lg font-semibold">1 de Jun de 2026</p>
               </div>
             </div>
           </CardContent>
@@ -101,14 +101,14 @@ export default function SubscriptionPage() {
               <DialogTrigger asChild>
                 <Button variant="outline">
                   <CreditCard className="h-4 w-4 mr-2" />
-                  Update Payment
+                  Atualizar Pagamento
                 </Button>
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>Update Payment Method</DialogTitle>
+                  <DialogTitle>Atualizar Forma de Pagamento</DialogTitle>
                   <DialogDescription>
-                    Add or update your payment information
+                    Adicione ou atualize suas informações de pagamento
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 pt-4">
@@ -119,22 +119,22 @@ export default function SubscriptionPage() {
                       </div>
                       <div>
                         <p className="font-medium">•••• •••• •••• 4242</p>
-                        <p className="text-sm text-muted-foreground">Expires 12/28</p>
+                        <p className="text-sm text-muted-foreground">Expira em 12/28</p>
                       </div>
                     </div>
                   </div>
-                  <Button className="w-full">Add New Card</Button>
+                  <Button className="w-full">Adicionar Novo Cartão</Button>
                 </div>
               </DialogContent>
             </Dialog>
-            <Button variant="destructive">Cancel Subscription</Button>
+            <Button variant="destructive">Cancelar Assinatura</Button>
           </CardFooter>
         </Card>
       </motion.div>
 
-      {/* Plans */}
+      {/* Planos disponíveis */}
       <motion.div variants={item}>
-        <h2 className="text-xl font-semibold mb-4">Available Plans</h2>
+        <h2 className="text-xl font-semibold mb-4">Planos Disponíveis</h2>
         <div className="grid gap-6 md:grid-cols-3">
           {subscriptionPlans.map((plan) => (
             <Card
@@ -148,15 +148,15 @@ export default function SubscriptionPage() {
               {plan.current && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                   <Badge className="bg-primary text-primary-foreground">
-                    Current Plan
+                    Plano Atual
                   </Badge>
                 </div>
               )}
               <CardHeader>
                 <CardTitle>{plan.name}</CardTitle>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-bold">${plan.price}</span>
-                  <span className="text-muted-foreground">/month</span>
+                  <span className="text-3xl font-bold">R${plan.price}</span>
+                  <span className="text-muted-foreground">/mês</span>
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -170,7 +170,7 @@ export default function SubscriptionPage() {
               <CardFooter>
                 {plan.current ? (
                   <Button disabled className="w-full">
-                    Current Plan
+                    Plano Atual
                   </Button>
                 ) : (
                   <Button
@@ -179,8 +179,8 @@ export default function SubscriptionPage() {
                     onClick={() => setSelectedPlan(plan.id)}
                   >
                     {plan.price > (currentPlan?.price || 0)
-                      ? 'Upgrade'
-                      : 'Downgrade'}
+                      ? 'Fazer Upgrade'
+                      : 'Fazer Downgrade'}
                     <ArrowRight className="h-4 w-4 ml-2" />
                   </Button>
                 )}
@@ -190,20 +190,20 @@ export default function SubscriptionPage() {
         </div>
       </motion.div>
 
-      {/* Invoice History */}
+      {/* Histórico de faturas */}
       <motion.div variants={item}>
         <Card>
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>Invoice History</CardTitle>
+                <CardTitle>Histórico de Faturas</CardTitle>
                 <CardDescription>
-                  View and download your past invoices
+                  Visualize e baixe suas faturas anteriores
                 </CardDescription>
               </div>
               <Button variant="outline" size="sm">
                 <Download className="h-4 w-4 mr-2" />
-                Export All
+                Exportar Tudo
               </Button>
             </div>
           </CardHeader>
@@ -227,7 +227,7 @@ export default function SubscriptionPage() {
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="text-right">
-                      <p className="font-semibold">${invoice.amount}</p>
+                      <p className="font-semibold">R${invoice.amount}</p>
                       <Badge
                         variant="outline"
                         className="bg-green-500/20 text-green-400 border-green-500/30 text-xs"
@@ -246,21 +246,21 @@ export default function SubscriptionPage() {
         </Card>
       </motion.div>
 
-      {/* Usage Stats */}
+      {/* Uso do mês */}
       <motion.div variants={item}>
         <Card>
           <CardHeader>
-            <CardTitle>This Month's Usage</CardTitle>
+            <CardTitle>Uso do Mês Atual</CardTitle>
             <CardDescription>
-              Your current usage compared to plan limits
+              Seu uso atual comparado aos limites do plano
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid gap-6 sm:grid-cols-3">
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Messages Sent</span>
-                  <span className="font-medium">12,450 / Unlimited</span>
+                  <span className="text-muted-foreground">Mensagens Enviadas</span>
+                  <span className="font-medium">12.450 / Ilimitado</span>
                 </div>
                 <div className="h-2 rounded-full bg-muted overflow-hidden">
                   <div className="h-full bg-green-500 w-1/3" />
@@ -268,7 +268,7 @@ export default function SubscriptionPage() {
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Team Members</span>
+                  <span className="text-muted-foreground">Membros da Equipe</span>
                   <span className="font-medium">5 / 5</span>
                 </div>
                 <div className="h-2 rounded-full bg-muted overflow-hidden">
@@ -277,8 +277,8 @@ export default function SubscriptionPage() {
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">API Calls</span>
-                  <span className="font-medium">48,291 / Unlimited</span>
+                  <span className="text-muted-foreground">Chamadas de API</span>
+                  <span className="font-medium">48.291 / Ilimitado</span>
                 </div>
                 <div className="h-2 rounded-full bg-muted overflow-hidden">
                   <div className="h-full bg-yellow-500 w-1/4" />
