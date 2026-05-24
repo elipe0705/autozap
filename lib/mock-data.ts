@@ -56,15 +56,15 @@ export interface Coupon {
   status: 'active' | 'expired' | 'disabled';
 }
 
-export interface DashboardMetric {
+export interface PainelMetric {
   label: string;
   value: string | number;
   change: number;
   trend: 'up' | 'down';
 }
 
-// Orders mock data
-export const orders: Order[] = [
+// Pedidos mock data
+export const Pedidos: Order[] = [
   {
     id: 'ORD-001',
     customerName: 'John Smith',
@@ -171,8 +171,8 @@ export const orders: Order[] = [
   },
 ];
 
-// Conversations mock data
-export const conversations: Conversation[] = [
+// Conversas mock data
+export const Conversas: Conversation[] = [
   {
     id: 'CONV-001',
     customerName: 'John Smith',
@@ -444,46 +444,46 @@ export const coupons: Coupon[] = [
   },
 ];
 
-// Dashboard metrics
-export const dashboardMetrics: DashboardMetric[] = [
-  { label: 'Total Orders Today', value: 47, change: 12, trend: 'up' },
+// Painel metrics
+export const PainelMetrics: PainelMetric[] = [
+  { label: 'Total Pedidos Today', value: 47, change: 12, trend: 'up' },
   { label: 'Revenue Today', value: '$1,847', change: 8, trend: 'up' },
-  { label: 'Active Conversations', value: 23, change: -3, trend: 'down' },
+  { label: 'Active Conversas', value: 23, change: -3, trend: 'down' },
   { label: 'Avg. Response Time', value: '1.2m', change: 15, trend: 'up' },
 ];
 
 // Daily revenue data for chart
 export const dailyRevenueData = [
-  { day: 'Mon', revenue: 1240, orders: 32 },
-  { day: 'Tue', revenue: 1580, orders: 41 },
-  { day: 'Wed', revenue: 1320, orders: 35 },
-  { day: 'Thu', revenue: 1890, orders: 48 },
-  { day: 'Fri', revenue: 2100, orders: 54 },
-  { day: 'Sat', revenue: 2450, orders: 62 },
-  { day: 'Sun', revenue: 1847, orders: 47 },
+  { day: 'Mon', revenue: 1240, Pedidos: 32 },
+  { day: 'Tue', revenue: 1580, Pedidos: 41 },
+  { day: 'Wed', revenue: 1320, Pedidos: 35 },
+  { day: 'Thu', revenue: 1890, Pedidos: 48 },
+  { day: 'Fri', revenue: 2100, Pedidos: 54 },
+  { day: 'Sat', revenue: 2450, Pedidos: 62 },
+  { day: 'Sun', revenue: 1847, Pedidos: 47 },
 ];
 
-// Order status distribution
-export const orderStatusData = [
+// Pedidos status distribution
+export const PedidosStatusData = [
   { status: 'Completed', count: 28, color: '#22c55e' },
   { status: 'In Progress', count: 12, color: '#3b82f6' },
   { status: 'Pending', count: 5, color: '#f59e0b' },
   { status: 'Cancelled', count: 2, color: '#ef4444' },
 ];
 
-// Hourly orders data
-export const hourlyOrdersData = [
-  { hour: '11:00', orders: 5 },
-  { hour: '12:00', orders: 12 },
-  { hour: '13:00', orders: 18 },
-  { hour: '14:00', orders: 8 },
-  { hour: '15:00', orders: 4 },
-  { hour: '16:00', orders: 3 },
-  { hour: '17:00', orders: 7 },
-  { hour: '18:00', orders: 15 },
-  { hour: '19:00', orders: 22 },
-  { hour: '20:00', orders: 19 },
-  { hour: '21:00', orders: 10 },
+// Hourly Pedidos data
+export const hourlyPedidosData = [
+  { hour: '11:00', Pedidos: 5 },
+  { hour: '12:00', Pedidos: 12 },
+  { hour: '13:00', Pedidos: 18 },
+  { hour: '14:00', Pedidos: 8 },
+  { hour: '15:00', Pedidos: 4 },
+  { hour: '16:00', Pedidos: 3 },
+  { hour: '17:00', Pedidos: 7 },
+  { hour: '18:00', Pedidos: 15 },
+  { hour: '19:00', Pedidos: 22 },
+  { hour: '20:00', Pedidos: 19 },
+  { hour: '21:00', Pedidos: 10 },
 ];
 
 // Top selling items

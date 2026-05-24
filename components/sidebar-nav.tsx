@@ -3,20 +3,20 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { LayoutDashboard, ShoppingCart, MessageSquare, UtensilsCrossed, ChartBar as BarChart3, Users, Tag, Settings, CreditCard, Menu, X, ChefHat } from 'lucide-react';
+import { LayoutPainel, ShoppingCart, MessageSquare, UtensilsCrossed, ChartBar as BarChart3, Users, Tag, Configurações, CreditCard, Menu, X, ChefHat } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 
 const navigationItems = [
-  { name: 'Dashboard', href: '/', icon: LayoutDashboard },
-  { name: 'Orders', href: '/orders', icon: ShoppingCart },
-  { name: 'Conversations', href: '/conversations', icon: MessageSquare },
+  { name: 'Painel', href: '/', icon: LayoutPainel },
+  { name: 'Pedidos', href: '/Pedidos', icon: ShoppingCart },
+  { name: 'Conversas', href: '/Conversas', icon: MessageSquare },
   { name: 'Menu', href: '/menu', icon: UtensilsCrossed },
   { name: 'Analytics', href: '/analytics', icon: BarChart3 },
   { name: 'Team', href: '/team', icon: Users },
   { name: 'Coupons', href: '/coupons', icon: Tag },
-  { name: 'Settings', href: '/settings', icon: Settings },
+  { name: 'Configurações', href: '/Configurações', icon: Configurações },
   { name: 'Subscription', href: '/subscription', icon: CreditCard },
 ];
 

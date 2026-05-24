@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { conversations, type Conversation } from '@/lib/mock-data';
+import { Conversas, type Conversation } from '@/lib/mock-data';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 const statusColors = {
@@ -29,11 +29,11 @@ const item = {
   show: { opacity: 1, y: 0 },
 };
 
-export default function ConversationsPage() {
+export default function ConversasPage() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(conversations[0]);
+  const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(Conversas[0]);
 
-  const filteredConversations = conversations.filter((conv) =>
+  const filteredConversas = Conversas.filter((conv) =>
     conv.customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
     conv.customerPhone.includes(searchQuery)
   );
@@ -61,19 +61,19 @@ export default function ConversationsPage() {
     >
       {/* Header */}
       <motion.div variants={item}>
-        <h1 className="text-3xl font-bold text-foreground">Conversations</h1>
-        <p className="text-muted-foreground mt-1">Manage customer conversations from WhatsApp</p>
+        <h1 className="text-3xl font-bold text-foreground">Conversas</h1>
+        <p className="text-muted-foreground mt-1">Manage customer Conversas from WhatsApp</p>
       </motion.div>
 
       {/* Main Grid */}
       <motion.div variants={item} className="grid gap-6 lg:grid-cols-3 h-[calc(100vh-220px)]">
-        {/* Conversations List */}
+        {/* Conversas List */}
         <Card className="lg:col-span-1 flex flex-col">
           <CardHeader className="pb-3">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search conversations..."
+                placeholder="Search Conversas..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
@@ -84,7 +84,7 @@ export default function ConversationsPage() {
             <ScrollArea className="h-full">
               <div className="space-y-2 p-4">
                 <AnimatePresence>
-                  {filteredConversations.map((conv) => (
+                  {filteredConversas.map((conv) => (
                     <motion.div
                       key={conv.id}
                       initial={{ opacity: 0, scale: 0.95 }}

@@ -7,8 +7,8 @@ import { Toaster } from '@/components/ui/sonner';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'WhatsApp Restaurant Bot - Dashboard',
-  description: 'Automate your restaurant orders through WhatsApp',
+  title: 'WhatsApp Restaurant Bot - Painel',
+  description: 'Automate your restaurant Pedidos through WhatsApp',
 };
 
 export default function RootLayout({

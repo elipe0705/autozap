@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { orders, type Order } from '@/lib/mock-data';
+import { Pedidos, type Order } from '@/lib/mock-data';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -43,11 +43,11 @@ const item = {
   show: { opacity: 1, y: 0 },
 };
 
-export default function OrdersPage() {
+export default function PedidosPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
 
-  const filteredOrders = orders.filter((order) => {
+  const filteredPedidos = Pedidos.filter((order) => {
     const matchesSearch =
       order.customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       order.id.toLowerCase().includes(searchQuery.toLowerCase());
@@ -70,10 +70,10 @@ export default function OrdersPage() {
       {/* Header */}
       <motion.div variants={item} className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Orders</h1>
-          <p className="text-muted-foreground mt-1">Manage and track all customer orders</p>
+          <h1 className="text-3xl font-bold text-foreground">Pedidos</h1>
+          <p className="text-muted-foreground mt-1">Manage and track all customer Pedidos</p>
         </div>
-        <Button>Export Orders</Button>
+        <Button>Export Pedidos</Button>
       </motion.div>
 
       {/* Filters */}
@@ -103,13 +103,13 @@ export default function OrdersPage() {
         </Select>
       </motion.div>
 
-      {/* Orders Table */}
+      {/* Pedidos Table */}
       <motion.div variants={item}>
         <Card>
           <CardHeader>
-            <CardTitle>All Orders ({filteredOrders.length})</CardTitle>
+            <CardTitle>All Pedidos ({filteredPedidos.length})</CardTitle>
             <CardDescription>
-              {filteredOrders.length} order{filteredOrders.length !== 1 ? 's' : ''} found
+              {filteredPedidos.length} pedido{filteredPedidos.length !== 1 ? 's' : ''} found
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -128,9 +128,9 @@ export default function OrdersPage() {
                 </thead>
                 <tbody>
                   <AnimatePresence>
-                    {filteredOrders.map((order) => (
+                    {filteredPedidos.map((pedido) => (
                       <motion.tr
-                        key={order.id}
+                        key={pedido.id}
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}

@@ -33,22 +33,22 @@ export function EmptyState({ icon, title, description, actionLabel, onAction }: 
   );
 }
 
-export function EmptyOrders() {
+export function EmptyPedidos() {
   return (
     <EmptyState
       icon={<Package className="h-12 w-12 text-muted-foreground" />}
-      title="No orders yet"
-      description="Orders will appear here once customers start placing them through WhatsApp"
+      title="No Pedidos yet"
+      description="Pedidos will appear here once customers start placing them through WhatsApp"
     />
   );
 }
 
-export function EmptyConversations() {
+export function EmptyConversas() {
   return (
     <EmptyState
       icon={<MessageSquare className="h-12 w-12 text-muted-foreground" />}
-      title="No conversations"
-      description="Customer conversations will appear here once they start messaging on WhatsApp"
+      title="No Conversas"
+      description="Customer Conversas will appear here once they start messaging on WhatsApp"
     />
   );
 }

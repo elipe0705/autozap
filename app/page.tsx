@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { TrendingUp, TrendingDown, DollarSign, MessageSquare, Clock, ShoppingCart } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { dashboardMetrics, dailyRevenueData, orderStatusData, topSellingItems, orders } from '@/lib/mock-data';
+import { PainelMetrics, dailyRevenueData, PedidoStatusData, topSellingItems, Pedidos } from '@/lib/mock-data';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar } from 'recharts';
 
 const container = {
@@ -22,14 +22,14 @@ const item = {
 };
 
 const metricIcons = {
-  'Total Orders Today': ShoppingCart,
+  'Total Pedidos Today': ShoppingCart,
   'Revenue Today': DollarSign,
-  'Active Conversations': MessageSquare,
+  'Active Conversas': MessageSquare,
   'Avg. Response Time': Clock,
 };
 
-export default function DashboardPage() {
-  const recentOrders = orders.slice(0, 5);
+export default function PainelPage() {
+  const recentPedidos = Pedidos.slice(0, 5);
 
   return (
     <motion.div
@@ -40,13 +40,13 @@ export default function DashboardPage() {
     >
       {/* Header */}
       <motion.div variants={item}>
-        <h1 className="text-3xl font-bold text-foreground">Dashboard</h1>
+        <h1 className="text-3xl font-bold text-foreground">Painel</h1>
         <p className="text-muted-foreground mt-1">Welcome back! Here's what's happening today.</p>
       </motion.div>
 
       {/* Metrics Grid */}
       <motion.div variants={item} className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {dashboardMetrics.map((metric, index) => {
+        {PainelMetrics.map((metric, index) => {
           const Icon = metricIcons[metric.label as keyof typeof metricIcons] || ShoppingCart;
           return (
             <Card key={metric.label} className="relative overflow-hidden">
@@ -128,7 +128,7 @@ export default function DashboardPage() {
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
-                    data={orderStatusData}
+                    data={PedidoStatusData}
                     cx="50%"
                     cy="50%"
                     innerRadius={60}
@@ -136,7 +136,7 @@ export default function DashboardPage() {
                     paddingAngle={5}
                     dataKey="count"
                   >
-                    {orderStatusData.map((entry, index) => (
+                    {PedidoStatusData.map((entry, index) => (
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
@@ -151,7 +151,7 @@ export default function DashboardPage() {
               </ResponsiveContainer>
             </div>
             <div className="flex justify-center gap-4 mt-4">
-              {orderStatusData.map((entry) => (
+              {PedidoStatusData.map((entry) => (
                 <div key={entry.status} className="flex items-center gap-2">
                   <div className="h-3 w-3 rounded-full" style={{ backgroundColor: entry.color }} />
                   <span className="text-sm text-muted-foreground">{entry.status}</span>
@@ -162,7 +162,7 @@ export default function DashboardPage() {
         </Card>
       </motion.div>
 
-      {/* Top Selling Items & Recent Orders */}
+      {/* Top Selling Items & Recent Pedidos */}
       <motion.div variants={item} className="grid gap-6 lg:grid-cols-2">
         {/* Top Selling Items */}
         <Card>
@@ -191,15 +191,15 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        {/* Recent Orders */}
+        {/* Recent Pedidos */}
         <Card>
           <CardHeader>
-            <CardTitle>Recent Orders</CardTitle>
-            <CardDescription>Latest orders from customers</CardDescription>
+            <CardTitle>Recent Pedidos</CardTitle>
+            <CardDescription>Latest pedidos from customers</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {recentOrders.map((order, index) => (
+              {recentPedidos.map((pedido, index) => (
                 <motion.div
                   key={order.id}
                   initial={{ opacity: 0, x: -20 }}

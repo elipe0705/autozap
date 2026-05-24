@@ -33,9 +33,9 @@ const item = {
   show: { opacity: 1, y: 0 },
 };
 
-export default function SettingsPage() {
+export default function ConfiguraçõesPage() {
   const [notifications, setNotifications] = useState({
-    newOrders: true,
+    newPedidos: true,
     lowStock: true,
     customerMessages: true,
     dailyReports: false,
@@ -53,7 +53,7 @@ export default function SettingsPage() {
   });
 
   const handleSave = () => {
-    toast.success('Settings saved successfully');
+    toast.success('Configurações saved successfully');
   };
 
   return (
@@ -65,7 +65,7 @@ export default function SettingsPage() {
     >
       {/* Header */}
       <motion.div variants={item}>
-        <h1 className="text-3xl font-bold text-foreground">Settings</h1>
+        <h1 className="text-3xl font-bold text-foreground">Configurações</h1>
         <p className="text-muted-foreground mt-1">Manage your restaurant configuration</p>
       </motion.div>
 
@@ -96,7 +96,7 @@ export default function SettingsPage() {
           </TabsList>
         </motion.div>
 
-        {/* General Settings */}
+        {/* General Configurações */}
         <TabsContent value="general">
           <motion.div variants={item} className="space-y-6">
             <Card>
@@ -149,9 +149,9 @@ export default function SettingsPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Order Settings</CardTitle>
+                <CardTitle>Order Configurações</CardTitle>
                 <CardDescription>
-                  Configure how orders are processed
+                  Configure how Pedidos are processed
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -176,9 +176,9 @@ export default function SettingsPage() {
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <Label>Auto-accept Orders</Label>
+                    <Label>Auto-accept Pedidos</Label>
                     <p className="text-sm text-muted-foreground">
-                      Automatically accept new orders from customers
+                      Automatically accept new Pedidos from customers
                     </p>
                   </div>
                   <Switch defaultChecked />
@@ -195,7 +195,7 @@ export default function SettingsPage() {
           </motion.div>
         </TabsContent>
 
-        {/* Notifications Settings */}
+        {/* Notifications Configurações */}
         <TabsContent value="notifications">
           <motion.div variants={item} className="space-y-6">
             <Card>
@@ -209,15 +209,15 @@ export default function SettingsPage() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="space-y-0.5">
-                      <Label>New Orders</Label>
+                      <Label>New Pedidos</Label>
                       <p className="text-sm text-muted-foreground">
-                        Get notified when a new order is placed
+                        Get notified when a new pedido is placed
                       </p>
                     </div>
                     <Switch
-                      checked={notifications.newOrders}
+                      checked={notifications.newPedidos}
                       onCheckedChange={(checked) =>
-                        setNotifications({ ...notifications, newOrders: checked })
+                        setNotifications({ ...notifications, newPedidos: checked })
                       }
                     />
                   </div>
@@ -294,14 +294,14 @@ export default function SettingsPage() {
           </motion.div>
         </TabsContent>
 
-        {/* WhatsApp Settings */}
+        {/* WhatsApp Configurações */}
         <TabsContent value="whatsapp">
           <motion.div variants={item} className="space-y-6">
             <Card>
               <CardHeader>
                 <CardTitle>WhatsApp Configuration</CardTitle>
                 <CardDescription>
-                  Configure your WhatsApp Business API settings
+                  Configure your WhatsApp Business API Configurações
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -391,7 +391,7 @@ export default function SettingsPage() {
           </motion.div>
         </TabsContent>
 
-        {/* Security Settings */}
+        {/* Security Configurações */}
         <TabsContent value="security">
           <motion.div variants={item} className="space-y-6">
             <Card>

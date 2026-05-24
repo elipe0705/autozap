@@ -52,7 +52,7 @@ export function ChartSkeleton() {
   );
 }
 
-export function ConversationSkeleton() {
+export function ConversasSkeleton() {
   return (
     <div className="rounded-lg border bg-card p-4">
       <div className="flex items-start gap-3">

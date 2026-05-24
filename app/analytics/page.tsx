@@ -5,9 +5,9 @@ import { TrendingUp, TrendingDown, DollarSign, MessageSquare, Users, ShoppingCar
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   dailyRevenueData,
-  hourlyOrdersData,
+  hourlyPedidosData,
   topSellingItems,
-  orderStatusData,
+  PedidoStatusData,
 } from '@/lib/mock-data';
 import {
   AreaChart,
@@ -42,19 +42,19 @@ const item = {
 
 // Additional mock data for analytics
 const monthlyData = [
-  { month: 'Jan', revenue: 42500, orders: 850, customers: 420 },
-  { month: 'Feb', revenue: 38200, orders: 760, customers: 380 },
-  { month: 'Mar', revenue: 48900, orders: 980, customers: 490 },
-  { month: 'Apr', revenue: 52300, orders: 1050, customers: 525 },
-  { month: 'May', revenue: 58700, orders: 1170, customers: 585 },
+  { month: 'Jan', revenue: 42500, pedidos: 850, customers: 420 },
+  { month: 'Feb', revenue: 38200, pedidos: 760, customers: 380 },
+  { month: 'Mar', revenue: 48900, pedidos: 980, customers: 490 },
+  { month: 'Apr', revenue: 52300, pedidos: 1050, customers: 525 },
+  { month: 'May', revenue: 58700, pedidos: 1170, customers: 585 },
 ];
 
 const categoryPerformance = [
-  { category: 'Pizza', orders: 420, revenue: 6300 },
-  { category: 'Burgers', orders: 380, revenue: 4940 },
-  { category: 'Pasta', orders: 290, revenue: 4785 },
-  { category: 'Japanese', orders: 210, revenue: 5250 },
-  { category: 'Salads', orders: 180, revenue: 1618 },
+  { category: 'Pizza', pedidos: 420, revenue: 6300 },
+  { category: 'Burgers', pedidos: 380, revenue: 4940 },
+  { category: 'Pasta', pedidos: 290, revenue: 4785 },
+  { category: 'Japanese', pedidos: 210, revenue: 5250 },
+  { category: 'Salads', pedidos: 180, revenue: 1618 },
 ];
 
 const responseTimeData = [
@@ -77,7 +77,7 @@ export default function AnalyticsPage() {
       icon: DollarSign,
     },
     {
-      label: 'Total Orders',
+      label: 'Total Pedidos',
       value: '4,810',
       change: '+8.2%',
       trend: 'up',
@@ -191,17 +191,17 @@ export default function AnalyticsPage() {
           </Card>
         </motion.div>
 
-        {/* Hourly Orders */}
+        {/* Hourly Pedidos */}
         <motion.div variants={item}>
           <Card>
             <CardHeader>
               <CardTitle>Hourly Order Distribution</CardTitle>
-              <CardDescription>Peak hours for orders today</CardDescription>
+              <CardDescription>Peak hours for Pedidos today</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[300px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={hourlyOrdersData}>
+                  <BarChart data={hourlyPedidosData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#262626" />
                     <XAxis dataKey="hour" stroke="#737373" fontSize={12} />
                     <YAxis stroke="#737373" fontSize={12} />
@@ -212,7 +212,7 @@ export default function AnalyticsPage() {
                         borderRadius: '8px',
                       }}
                     />
-                    <Bar dataKey="orders" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="Pedidos" fill="#3b82f6" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -225,7 +225,7 @@ export default function AnalyticsPage() {
           <Card>
             <CardHeader>
               <CardTitle>Category Performance</CardTitle>
-              <CardDescription>Orders and revenue by category</CardDescription>
+              <CardDescription>Pedidos and revenue by category</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[300px]">
@@ -311,7 +311,7 @@ export default function AnalyticsPage() {
                     <div className="flex-1">
                       <p className="font-medium">{menuItem.name}</p>
                       <p className="text-sm text-muted-foreground">
-                        {menuItem.sales} orders
+                        {menuItem.sales} Pedidos
                       </p>
                     </div>
                     <div className="text-right">
@@ -338,14 +338,14 @@ export default function AnalyticsPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
-                      data={orderStatusData}
+                      data={PedidoStatusData}
                       cx="50%"
                       cy="50%"
                       outerRadius={100}
                       dataKey="count"
                       label={({ status, count }) => `${status}: ${count}`}
                     >
-                      {orderStatusData.map((entry, index) => (
+                      {PedidoStatusData.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={entry.color} />
                       ))}
                     </Pie>
